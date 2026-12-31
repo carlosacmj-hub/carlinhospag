@@ -101,14 +101,14 @@ header nav{display:flex;gap:26px}
 #news{margin-top:32px}#news article{display:grid;grid-template-columns:140px minmax(0,1fr) 170px;gap:8px 32px;padding:24px 0;border-top:2px solid var(--ink)}
 #news b{color:var(--red)}#news h3{font-size:23px}#news a{align-self:start;font-weight:600;padding:4px 0}#news small{display:block;font-size:15px;font-weight:400}
 .nl{background:var(--deep);color:#fff;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 48px;align-items:center;margin-top:16px}
-.nl h3{font-size:25px}.nl form{background:none;padding:0;display:flex;flex-wrap:wrap;gap:12px;align-items:end;border-radius:0}.nl label{flex:1 1 220px}.nl input{color:var(--ink)}.nl .btn{background:var(--sky);color:var(--ink)}
+.nl h3{font-size:25px}.nl p+p{font-size:15px;margin-top:14px}.nl iframe{display:block;width:100%;height:540px;border:0;border-radius:10px;background:#eff2f7}
 @media(max-width:760px){#news article,.nl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band cl" id="clipping"><div class="in">
 <h2>Clipping do dia: pagamentos, bancos e regulação</h2><p id="dt"></p>
 <div id="news"><p>Carregando as notícias.</p></div>
-<div class="nl"><div><h3>Receba o clipping por e-mail</h3><p>Uma edição por dia, com resumo e link para a fonte.</p></div>
-<form id="nf"><label>Seu e-mail<input id="nmail" type="email" autocomplete="email"></label><a class="btn" id="ngo" href="https://wa.me/5561992589000">Pedir pelo WhatsApp</a></form></div>
+<div class="nl" id="inscricao"><div><h3>Receba o clipping por e-mail</h3><p>Uma edição por dia, com resumo e link para a fonte. Depois de se inscrever, confirme pelo e-mail que você vai receber.</p><p>Seu e-mail fica guardado na Brevo, a ferramenta de envio, e serve só para mandar o clipping. Você pode cancelar quando quiser, pelo link no fim de cada edição.</p><p><a href="https://b672fb09.sibforms.com/v2/serve/MUIFALhK0SQtwUx5FTJYfBlTqfbrlmb8jv_r-tKmiTV2140cFWZKSQ4s2PG9MSjX6TKQHZcopmG6EL9Ck7_2-3qNnoPmUtmiVeEUuGZbWSX_Rq3TwlBWYXUKXkIyqMJiwDodPjXAUs27vY4WwGK5p1YjvfScdUaJy6tK37TUhyOaGTOa9Fjxp2apRajWn5F6bCGot0qkEQOXydaxFg==">Abrir o formulário em outra página</a></p></div>
+<iframe title="Formulário de inscrição no clipping diário" src="https://b672fb09.sibforms.com/v2/serve/MUIFALhK0SQtwUx5FTJYfBlTqfbrlmb8jv_r-tKmiTV2140cFWZKSQ4s2PG9MSjX6TKQHZcopmG6EL9Ck7_2-3qNnoPmUtmiVeEUuGZbWSX_Rq3TwlBWYXUKXkIyqMJiwDodPjXAUs27vY4WwGK5p1YjvfScdUaJy6tK37TUhyOaGTOa9Fjxp2apRajWn5F6bCGot0qkEQOXydaxFg==" loading="lazy"></iframe></div>
 </div></section>
 
 <style>
@@ -185,7 +185,7 @@ footer{background:var(--ink);color:#fff;padding:28px max(5vw,16px)}footer .in{di
 <label>Assunto<select id="assunto"><option>Emissão de cartões</option><option>Migração de processadora</option><option>Bandeiras e arranjos</option><option>Banco digital e BaaS</option><option>Rentabilidade da carteira</option><option>Apoio à diretoria</option><option>Outro assunto</option></select></label>
 <label>O que você precisa resolver?<textarea id="msg"></textarea></label>
 <a class="btn" id="go" href="https://wa.me/5561992589000">Continuar no WhatsApp</a>
-<p>O WhatsApp abre com a mensagem pronta para você revisar e enviar. Este site não guarda seus dados.</p>
+<p>O WhatsApp abre com a mensagem pronta para você revisar e enviar. Este formulário não guarda seus dados.</p>
 </form></div></section>
 </main>
 <footer><div class="in"><span>© 2026 Carlinhos Pag. Consultoria em meios de pagamento.</span><a href="#inicio">Voltar ao topo</a></div></footer>
@@ -197,8 +197,6 @@ const up=()=>{const n=$('nome').value.trim(),e=$('empresa').value.trim(),m=$('ms
 const t='Olá, Carlinhos.'+(n?` Sou ${n}`+(e?`, da ${e}`:'')+'.':e?` Falo da empresa ${e}.`:'')+` Assunto: ${$('assunto').value}.`+(m?`\n\n${m}`:'');
 $('go').href='https://wa.me/5561992589000?text='+encodeURIComponent(t)};
 $('f').addEventListener('input',up);$('f').addEventListener('change',up);$('f').addEventListener('submit',e=>{e.preventDefault();up();$('go').click()});up();
-const nu=()=>{const m=$('nmail').value.trim();$('ngo').href='https://wa.me/5561992589000?text='+encodeURIComponent('Olá, Carlinhos. Quero receber o clipping diário por e-mail'+(m?': '+m:'')+'.')};
-$('nf').addEventListener('input',nu);$('nf').addEventListener('submit',e=>{e.preventDefault();nu();$('ngo').click()});nu();
 const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
 fetch('clipping.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
 const [y,m,a]=d.data.split('-').map(Number);
