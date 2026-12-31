@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://carlinhospag.com.br/sitemap.xml
